@@ -29,6 +29,7 @@ a:hover{text-decoration-color:#111}
 footer{position:absolute;right:24px;bottom:14px;color:#666;font-size:14px;line-height:1}
 footer button{background:none;border:0;padding:0;font:inherit;color:#666;cursor:pointer;text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px}
 footer button:hover{color:#111;text-decoration-color:#111}
+footer button+button{margin-left:16px}
 @media(max-width:480px){body{font-size:16px}main{padding:22px 20px calc(20px + env(safe-area-inset-bottom))}h1{font-size:24px}.i{margin-bottom:24px}h2{margin:24px 0 6px}li{padding:3px 0}.t{gap:40px;padding-top:20px}footer{position:fixed;top:20px;right:20px;bottom:auto;z-index:2;font-size:12px}}
 @media(min-width:481px) and (max-height:880px){main{padding-top:44px}.i{margin-bottom:36px}h2{margin:32px 0 10px}}
 @media(max-width:480px) and (max-height:720px){.t{padding-top:14px}main{padding-top:16px}.i{margin-bottom:16px}h2{margin:16px 0 4px}li{padding:2px 0}footer{top:14px}}
@@ -60,26 +61,26 @@ html.lock body{position:fixed;inset:0;width:100%;touch-action:none;-webkit-user-
 <h2>Favorites</h2>
 <a class="hf" href="/favorites/" aria-label="favorites" title="favorites"><svg viewBox="0 0 9 8" width="18" height="16" shape-rendering="crispEdges" aria-hidden="true"><rect class="o" x="1" y="0" width="1" height="1"/><rect class="o" x="2" y="0" width="1" height="1"/><rect class="o" x="6" y="0" width="1" height="1"/><rect class="o" x="7" y="0" width="1" height="1"/><rect class="o" x="0" y="1" width="1" height="1"/><rect class="f" x="1" y="1" width="1" height="1"/><rect class="f" x="2" y="1" width="1" height="1"/><rect class="o" x="3" y="1" width="1" height="1"/><rect class="o" x="5" y="1" width="1" height="1"/><rect class="f" x="6" y="1" width="1" height="1"/><rect class="f" x="7" y="1" width="1" height="1"/><rect class="o" x="8" y="1" width="1" height="1"/><rect class="o" x="0" y="2" width="1" height="1"/><rect class="w" x="1" y="2" width="1" height="1"/><rect class="f" x="2" y="2" width="1" height="1"/><rect class="f" x="3" y="2" width="1" height="1"/><rect class="o" x="4" y="2" width="1" height="1"/><rect class="f" x="5" y="2" width="1" height="1"/><rect class="f" x="6" y="2" width="1" height="1"/><rect class="f" x="7" y="2" width="1" height="1"/><rect class="o" x="8" y="2" width="1" height="1"/><rect class="o" x="0" y="3" width="1" height="1"/><rect class="f" x="1" y="3" width="1" height="1"/><rect class="f" x="2" y="3" width="1" height="1"/><rect class="f" x="3" y="3" width="1" height="1"/><rect class="f" x="4" y="3" width="1" height="1"/><rect class="f" x="5" y="3" width="1" height="1"/><rect class="f" x="6" y="3" width="1" height="1"/><rect class="f" x="7" y="3" width="1" height="1"/><rect class="o" x="8" y="3" width="1" height="1"/><rect class="o" x="1" y="4" width="1" height="1"/><rect class="f" x="2" y="4" width="1" height="1"/><rect class="f" x="3" y="4" width="1" height="1"/><rect class="f" x="4" y="4" width="1" height="1"/><rect class="f" x="5" y="4" width="1" height="1"/><rect class="f" x="6" y="4" width="1" height="1"/><rect class="o" x="7" y="4" width="1" height="1"/><rect class="o" x="2" y="5" width="1" height="1"/><rect class="f" x="3" y="5" width="1" height="1"/><rect class="f" x="4" y="5" width="1" height="1"/><rect class="f" x="5" y="5" width="1" height="1"/><rect class="o" x="6" y="5" width="1" height="1"/><rect class="o" x="3" y="6" width="1" height="1"/><rect class="f" x="4" y="6" width="1" height="1"/><rect class="o" x="5" y="6" width="1" height="1"/><rect class="o" x="4" y="7" width="1" height="1"/></svg></a>
 </div>
-<footer><button id="x" hidden>clear</button></footer>
+<footer><button id="sv" hidden>save</button><button id="x" hidden>clear</button></footer>
 </main>
 <script>
 const p=n=>String(n).padStart(2,'0');
 function t(){const d=new Date();document.getElementById('d').textContent=p(d.getMonth()+1)+'/'+p(d.getDate())+'/'+d.getFullYear();document.getElementById('h').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
 t();setInterval(t,1000);
 (()=>{
-const c=document.getElementById('c'),g=c.getContext('2d'),b=document.getElementById('x'),C=['#d4675c','#4c9fcf','#6aab7c','#e3c24a','#9a7cc4','#e8914f','#e48fb2','#9c7356'];
+const c=document.getElementById('c'),g=c.getContext('2d'),b=document.getElementById('x'),sv=document.getElementById('sv'),C=['#d4675c','#4c9fcf','#6aab7c','#e3c24a','#9a7cc4','#e8914f','#e48fb2','#9c7356'];
 let W,H,S=[],cur=null,ci=0,tm,tx=0,ty=0,px=0,py=0,on=false,rel=false,w=1.6,k=.18;
 function seg(s,i){const q=s.p,a=q[Math.max(i-2,0)],m=q[i-1],n=q[i];g.strokeStyle=s.c;g.lineWidth=n[2];g.beginPath();g.moveTo((a[0]+m[0])/2*W,(a[1]+m[1])/2*H);g.quadraticCurveTo(m[0]*W,m[1]*H,(m[0]+n[0])/2*W,(m[1]+n[1])/2*H);g.stroke()}
-function draw(){g.clearRect(0,0,W,H);S.forEach(s=>{for(let i=1;i<s.p.length;i++)seg(s,i)});b.hidden=!S.length}
+function draw(){g.clearRect(0,0,W,H);S.forEach(s=>{for(let i=1;i<s.p.length;i++)seg(s,i)});b.hidden=sv.hidden=!S.length;prep()}
 function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);g.lineCap='round';g.lineJoin='round';g.globalAlpha=.85;draw()}
 function trim(){clearTimeout(tm);tm=setTimeout(()=>{let n=S.reduce((a,s)=>a+s.p.length,0),cut=0;while(n>8000&&S.length>1){n-=S.shift().p.length;cut=1}if(cut)draw()},500)}
 function aim(X,Y){if(!on){px=X;py=Y}tx=X;ty=Y;on=true}
 function start(X,Y){on=false;rel=false;cur=null;aim(X,Y)}
 function stop(){rel=true}
 function tick(){if(on){const nx=px+(tx-px)*k,ny=py+(ty-py)*k,d=Math.hypot(nx-px,ny-py);
-if(d>.6){if(!cur){cur={c:C[ci],p:[[+(px/W).toFixed(4),+(py/H).toFixed(4),1.2]]};ci=(ci+1)%C.length;S.push(cur);b.hidden=false}
+if(d>.6){if(!cur){cur={c:C[ci],p:[[+(px/W).toFixed(4),+(py/H).toFixed(4),1.2]]};ci=(ci+1)%C.length;S.push(cur);b.hidden=sv.hidden=false}
 w+=(Math.max(.9,Math.min(2,2.1-d*.06))-w)*.15;px=nx;py=ny;cur.p.push([+(px/W).toFixed(4),+(py/H).toFixed(4),+w.toFixed(2)]);seg(cur,cur.p.length-1);trim()}
-else if(rel){on=false;rel=false;cur=null}}
+else if(rel){on=false;rel=false;cur=null;prep()}}
 requestAnimationFrame(tick)}
 const free=e=>!e.target.closest('a,button');
 let mode=0,dx=0,dy=0,lt=0;
@@ -93,9 +94,29 @@ addEventListener('touchstart',e=>{lt=Date.now();mode=0;k=.35;const f=e.touches[0
 addEventListener('touchmove',e=>{const f=e.touches[0];aim(f.clientX,f.clientY)},{passive:true});
 addEventListener('touchend',stop);
 b.addEventListener('click',()=>{S=[];cur=null;on=false;ci=0;draw()});
+/* save: redraw the page (text, icons) on white, put the doodle on top, hand back a PNG */
+const icons=[...document.querySelectorAll('main svg')].map(s=>{const k=s.cloneNode(true),o=s.querySelectorAll('rect');k.querySelectorAll('rect').forEach((r,i)=>{if(!r.getAttribute('fill'))r.setAttribute('fill',getComputedStyle(o[i]).fill)});k.setAttribute('xmlns','http://www.w3.org/2000/svg');const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(k.outerHTML);return{s,im}});
+let shot=null,st;
+function snap(done){const r=c.width/W,o=document.createElement('canvas'),x=o.getContext('2d');o.width=c.width;o.height=c.height;x.scale(r,r);x.fillStyle='#fff';x.fillRect(0,0,W,H);
+const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+while(n=tw.nextNode()){const el=n.parentElement;if(!n.textContent.trim()||el.closest('footer,script,style')||!el.closest('main,.t'))continue;
+const cs=getComputedStyle(el),rg=document.createRange();rg.selectNodeContents(n);const q=rg.getClientRects()[0];if(!q)continue;
+let t=n.textContent.trim();if(cs.textTransform==='uppercase')t=t.toUpperCase();x.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;x.fillStyle=cs.color;
+const m=x.measureText(t),y=q.top+(q.height-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent,ls=parseFloat(cs.letterSpacing)||0;
+if(ls){let cx=q.left;for(const ch of t){x.fillText(ch,cx,y);cx+=x.measureText(ch).width+ls}}else x.fillText(t,q.left,y);
+const a=el.closest('a');if(a){x.fillStyle=getComputedStyle(a).textDecorationColor;x.fillRect(q.left,y+3,q.width,1)}}
+x.imageSmoothingEnabled=false;icons.forEach(({s,im})=>{const q=s.getBoundingClientRect();if(im.complete&&im.naturalWidth)x.drawImage(im,q.left,q.top,q.width,q.height)});
+x.setTransform(1,0,0,1,0,0);x.drawImage(c,0,0);o.toBlob(done,'image/png')}
+function prep(){clearTimeout(st);shot=null;if(S.length)st=setTimeout(()=>snap(bl=>{shot=bl}),300)}
+const NAME='sisi-liu-doodle.png';
+function give(bl){const f=new File([bl],NAME,{type:'image/png'});
+if(T&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}
+const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=NAME;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+sv.addEventListener('click',()=>{if(shot)give(shot);else snap(give)});
+
 const R=document.documentElement,T=matchMedia('(hover:none)').matches;
 function fit(){if(!T)return;R.classList.remove('lock');const ok=R.scrollHeight<=innerHeight+2;R.classList.toggle('lock',ok);}
-addEventListener('resize',()=>{size();fit()});addEventListener('load',fit);size();fit();requestAnimationFrame(tick);
+addEventListener('resize',()=>{size();fit();prep()});addEventListener('load',fit);size();fit();requestAnimationFrame(tick);
 })();
 </script>
 <script data-goatcounter="https://sisiliu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
