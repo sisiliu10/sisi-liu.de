@@ -88,7 +88,7 @@ function stop(){rel=true}
 function tick(){if(on){const nx=px+(tx-px)*k,ny=py+(ty-py)*k,d=Math.hypot(nx-px,ny-py);
 if(d>.6){if(!cur){cur={c:C[ci],p:[[+(px/W).toFixed(4),+(py/H).toFixed(4),1.2]]};ci=(ci+1)%C.length;S.push(cur);b.hidden=sv.hidden=false}
 w+=(Math.max(.9,Math.min(2,2.1-d*.06))-w)*.15;px=nx;py=ny;cur.p.push([+(px/W).toFixed(4),+(py/H).toFixed(4),+w.toFixed(2)]);seg(cur,cur.p.length-1);trim()}
-else if(rel){on=false;rel=false;cur=null}}
+else if(rel){on=false;rel=false;cur=null;prefetch()}}
 requestAnimationFrame(tick)}
 const free=e=>!e.target.closest('a,button');
 let mode=0,dx=0,dy=0,lt=0;
@@ -101,7 +101,7 @@ document.documentElement.addEventListener('mouseleave',end);
 addEventListener('touchstart',e=>{lt=Date.now();mode=0;k=.35;const f=e.touches[0];start(f.clientX,f.clientY)},{passive:true});
 addEventListener('touchmove',e=>{const f=e.touches[0];aim(f.clientX,f.clientY)},{passive:true});
 addEventListener('touchend',stop);
-b.addEventListener('click',()=>{S=[];cur=null;on=false;ci=0;draw()});
+b.addEventListener('click',()=>{S=[];cur=null;on=false;ci=0;draw();clearTimeout(preT);pre={sig:'',title:null,p:null}});
 /* save: redraw the page (text, icons) on white, put the doodle on top, hand back a PNG */
 const icons=[...document.querySelectorAll('main svg')].map(s=>{const k=s.cloneNode(true),o=s.querySelectorAll('rect');k.querySelectorAll('rect').forEach((r,i)=>{if(!r.getAttribute('fill'))r.setAttribute('fill',getComputedStyle(o[i]).fill)});k.setAttribute('xmlns','http://www.w3.org/2000/svg');const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(k.outerHTML);return{s,im}});
 function page(){const r=c.width/W,o=document.createElement('canvas'),x=o.getContext('2d');o.width=c.width;o.height=c.height;x.scale(r,r);x.fillStyle='#fff';x.fillRect(0,0,W,H);
@@ -143,11 +143,14 @@ function madeUp(){const cols=[...new Set(S.map(s=>CN[s.c]))],n=S.reduce((a,s)=>a
 const things=['afternoon','thought','weather','garden','conversation','daydream','small hours','map of nowhere','tuesday','quiet'];
 const forms=[c=>`study in ${c}`,c=>`${c} ${pick(things,1)}`,c=>`untitled (${c})`,c=>`a ${pick(['soft','little','sleepy','lost','brave'],2)} ${c} ${pick(things,3)}`,c=>`${pick(['notes on','ode to','portrait of'],4)} a ${pick(things,5)}`];
 return pick(forms,0)(cols.length>1?cols.slice(0,2).join(' and '):cols[0]||'line')}
-function askTitle(img,done){let over=false;const t=setTimeout(()=>{over=true;done(madeUp())},2000);
-const sm=document.createElement('canvas'),k=Math.min(1,320/Math.max(img.width,img.height));sm.width=Math.round(img.width*k);sm.height=Math.round(img.height*k);
+/* the AI title is asked for in the background as soon as someone pauses drawing, so "save" rarely waits */
+const sig=()=>S.length+':'+S.reduce((a,s)=>a+s.p.length,0);
+let pre={sig:'',title:null,p:null},preN=0,preT;
+function fetchTitle(){const s=sig(),img=art(),sm=document.createElement('canvas'),k=Math.min(1,320/Math.max(img.width,img.height));sm.width=Math.round(img.width*k);sm.height=Math.round(img.height*k);
 const sx=sm.getContext('2d');sx.fillStyle='#fff';sx.fillRect(0,0,sm.width,sm.height);sx.drawImage(img,0,0,sm.width,sm.height);
-fetch(AI,{method:'POST',headers:{'content-type':'application/json',apikey:AIKEY},body:JSON.stringify({image:sm.toDataURL('image/jpeg',.8)})})
-.then(r=>r.ok?r.json():null).then(j=>{if(over)return;clearTimeout(t);done(j&&j.title?j.title:madeUp())}).catch(()=>{if(over)return;clearTimeout(t);done(madeUp())})}
+const p=Promise.race([fetch(AI,{method:'POST',headers:{'content-type':'application/json',apikey:AIKEY},body:JSON.stringify({image:sm.toDataURL('image/jpeg',.8)})}).then(r=>r.ok?r.json():null).then(j=>j&&j.title||null).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),4000))]);
+pre={sig:s,title:null,p};p.then(t=>{if(pre.sig===s)pre.title=t});return p}
+function prefetch(){clearTimeout(preT);if(!S.length)return;preT=setTimeout(()=>{if(sig()!==pre.sig&&preN<6&&pk.hidden){preN++;fetchTitle()}},1000)}
 /* save view: framed preview, then save or back */
 const pk=document.getElementById('fr'),pv=document.getElementById('fv');let cur2=null,blob=null;
 for(const t of ['mousedown','touchstart','touchmove'])pk.addEventListener(t,e=>e.stopPropagation(),{passive:true});
@@ -162,7 +165,9 @@ if(Math.max(o.width,o.height)<900){const k2=900/Math.max(o.width,o.height),s2=do
 return o}
 function show(out){cur2=out;blob=null;pv.width=out.width;pv.height=out.height;pv.getContext('2d').drawImage(out,0,0);out.toBlob(bl=>{if(cur2===out)blob=bl},'image/png')}
 let ticket=0;
-function openPk(){const a=art(),me=++ticket;show(frame(a,'…'));pk.hidden=false;R.classList.add('pk');askTitle(a,t=>{if(me===ticket&&!pk.hidden)show(frame(a,t))})}
+function openPk(){clearTimeout(preT);const a=art(),me=++ticket,s=sig();pk.hidden=false;R.classList.add('pk');
+if(pre.sig===s&&pre.title){show(frame(a,pre.title));return}
+show(frame(a,madeUp()));const t0=Date.now(),p=pre.sig===s&&pre.p?pre.p:fetchTitle();p.then(t=>{if(t&&me===ticket&&!pk.hidden&&Date.now()-t0<2500)show(frame(a,t))})}
 function closePk(){pk.hidden=true;R.classList.remove('pk');cur2=blob=null;ticket++}
 document.getElementById('fs').onclick=()=>{if(blob)give(blob);else if(cur2)cur2.toBlob(give,'image/png')};
 document.getElementById('fx').onclick=closePk;addEventListener('keydown',e=>{if(e.key==='Escape'&&!pk.hidden)closePk()});
