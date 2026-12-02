@@ -33,6 +33,17 @@ footer button+button{margin-left:16px}
 @media(max-width:480px){body{font-size:16px}main{padding:22px 20px calc(20px + env(safe-area-inset-bottom))}h1{font-size:24px}.i{margin-bottom:24px}h2{margin:24px 0 6px}li{padding:3px 0}.t{gap:40px;padding-top:20px}footer{position:fixed;top:20px;right:20px;bottom:auto;z-index:2;font-size:12px}}
 @media(min-width:481px) and (max-height:880px){main{padding-top:44px}.i{margin-bottom:36px}h2{margin:32px 0 10px}}
 @media(max-width:480px) and (max-height:720px){.t{padding-top:14px}main{padding-top:16px}.i{margin-bottom:16px}h2{margin:16px 0 4px}li{padding:2px 0}footer{top:14px}}
+#fr{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#fff}
+#fr[hidden]{display:none}
+#fv{display:block;max-width:min(92vw,820px);max-height:58vh;width:auto;height:auto}
+#fo{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;max-width:520px}
+#fo button{background:none;border:0;padding:0 0 6px;cursor:pointer;line-height:0;font:13px/1 inherit;color:#666;border-bottom:2px solid transparent;min-height:40px;display:flex;align-items:center}
+#fo button.on{border-bottom-color:#111;color:#111}
+#fo canvas{display:block;height:40px;width:auto}
+.fa{display:flex;gap:22px;font-size:15px}
+.fa button{background:none;border:0;padding:4px 0;font:inherit;color:#111;cursor:pointer;text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px}
+.fa button:hover{text-decoration-color:#111}#fx{color:#666!important}
+html.pk footer{visibility:hidden}
 html.lock,html.lock body{height:100%;overflow:hidden;overscroll-behavior:none}
 html.lock body{position:fixed;inset:0;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 </style>
@@ -61,6 +72,7 @@ html.lock body{position:fixed;inset:0;width:100%;touch-action:none;-webkit-user-
 <h2>Favorites</h2>
 <a class="hf" href="/favorites/" aria-label="favorites" title="favorites"><svg viewBox="0 0 9 8" width="18" height="16" shape-rendering="crispEdges" aria-hidden="true"><rect class="o" x="1" y="0" width="1" height="1"/><rect class="o" x="2" y="0" width="1" height="1"/><rect class="o" x="6" y="0" width="1" height="1"/><rect class="o" x="7" y="0" width="1" height="1"/><rect class="o" x="0" y="1" width="1" height="1"/><rect class="f" x="1" y="1" width="1" height="1"/><rect class="f" x="2" y="1" width="1" height="1"/><rect class="o" x="3" y="1" width="1" height="1"/><rect class="o" x="5" y="1" width="1" height="1"/><rect class="f" x="6" y="1" width="1" height="1"/><rect class="f" x="7" y="1" width="1" height="1"/><rect class="o" x="8" y="1" width="1" height="1"/><rect class="o" x="0" y="2" width="1" height="1"/><rect class="w" x="1" y="2" width="1" height="1"/><rect class="f" x="2" y="2" width="1" height="1"/><rect class="f" x="3" y="2" width="1" height="1"/><rect class="o" x="4" y="2" width="1" height="1"/><rect class="f" x="5" y="2" width="1" height="1"/><rect class="f" x="6" y="2" width="1" height="1"/><rect class="f" x="7" y="2" width="1" height="1"/><rect class="o" x="8" y="2" width="1" height="1"/><rect class="o" x="0" y="3" width="1" height="1"/><rect class="f" x="1" y="3" width="1" height="1"/><rect class="f" x="2" y="3" width="1" height="1"/><rect class="f" x="3" y="3" width="1" height="1"/><rect class="f" x="4" y="3" width="1" height="1"/><rect class="f" x="5" y="3" width="1" height="1"/><rect class="f" x="6" y="3" width="1" height="1"/><rect class="f" x="7" y="3" width="1" height="1"/><rect class="o" x="8" y="3" width="1" height="1"/><rect class="o" x="1" y="4" width="1" height="1"/><rect class="f" x="2" y="4" width="1" height="1"/><rect class="f" x="3" y="4" width="1" height="1"/><rect class="f" x="4" y="4" width="1" height="1"/><rect class="f" x="5" y="4" width="1" height="1"/><rect class="f" x="6" y="4" width="1" height="1"/><rect class="o" x="7" y="4" width="1" height="1"/><rect class="o" x="2" y="5" width="1" height="1"/><rect class="f" x="3" y="5" width="1" height="1"/><rect class="f" x="4" y="5" width="1" height="1"/><rect class="f" x="5" y="5" width="1" height="1"/><rect class="o" x="6" y="5" width="1" height="1"/><rect class="o" x="3" y="6" width="1" height="1"/><rect class="f" x="4" y="6" width="1" height="1"/><rect class="o" x="5" y="6" width="1" height="1"/><rect class="o" x="4" y="7" width="1" height="1"/></svg></a>
 </div>
+<div id="fr" hidden><canvas id="fv"></canvas><div id="fo"></div><div class="fa"><button id="fs">save</button><button id="fx">back</button></div></div>
 <footer><button id="sv" hidden>save</button><button id="x" hidden>clear</button></footer>
 </main>
 <script>
@@ -71,7 +83,7 @@ t();setInterval(t,1000);
 const c=document.getElementById('c'),g=c.getContext('2d'),b=document.getElementById('x'),sv=document.getElementById('sv'),C=['#d4675c','#4c9fcf','#6aab7c','#e3c24a','#9a7cc4','#e8914f','#e48fb2','#9c7356'];
 let W,H,S=[],cur=null,ci=0,tm,tx=0,ty=0,px=0,py=0,on=false,rel=false,w=1.6,k=.18;
 function seg(s,i){const q=s.p,a=q[Math.max(i-2,0)],m=q[i-1],n=q[i];g.strokeStyle=s.c;g.lineWidth=n[2];g.beginPath();g.moveTo((a[0]+m[0])/2*W,(a[1]+m[1])/2*H);g.quadraticCurveTo(m[0]*W,m[1]*H,(m[0]+n[0])/2*W,(m[1]+n[1])/2*H);g.stroke()}
-function draw(){g.clearRect(0,0,W,H);S.forEach(s=>{for(let i=1;i<s.p.length;i++)seg(s,i)});b.hidden=sv.hidden=!S.length;prep()}
+function draw(){g.clearRect(0,0,W,H);S.forEach(s=>{for(let i=1;i<s.p.length;i++)seg(s,i)});b.hidden=sv.hidden=!S.length}
 function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);g.lineCap='round';g.lineJoin='round';g.globalAlpha=.85;draw()}
 function trim(){clearTimeout(tm);tm=setTimeout(()=>{let n=S.reduce((a,s)=>a+s.p.length,0),cut=0;while(n>8000&&S.length>1){n-=S.shift().p.length;cut=1}if(cut)draw()},500)}
 function aim(X,Y){if(!on){px=X;py=Y}tx=X;ty=Y;on=true}
@@ -80,7 +92,7 @@ function stop(){rel=true}
 function tick(){if(on){const nx=px+(tx-px)*k,ny=py+(ty-py)*k,d=Math.hypot(nx-px,ny-py);
 if(d>.6){if(!cur){cur={c:C[ci],p:[[+(px/W).toFixed(4),+(py/H).toFixed(4),1.2]]};ci=(ci+1)%C.length;S.push(cur);b.hidden=sv.hidden=false}
 w+=(Math.max(.9,Math.min(2,2.1-d*.06))-w)*.15;px=nx;py=ny;cur.p.push([+(px/W).toFixed(4),+(py/H).toFixed(4),+w.toFixed(2)]);seg(cur,cur.p.length-1);trim()}
-else if(rel){on=false;rel=false;cur=null;prep()}}
+else if(rel){on=false;rel=false;cur=null}}
 requestAnimationFrame(tick)}
 const free=e=>!e.target.closest('a,button');
 let mode=0,dx=0,dy=0,lt=0;
@@ -96,8 +108,7 @@ addEventListener('touchend',stop);
 b.addEventListener('click',()=>{S=[];cur=null;on=false;ci=0;draw()});
 /* save: redraw the page (text, icons) on white, put the doodle on top, hand back a PNG */
 const icons=[...document.querySelectorAll('main svg')].map(s=>{const k=s.cloneNode(true),o=s.querySelectorAll('rect');k.querySelectorAll('rect').forEach((r,i)=>{if(!r.getAttribute('fill'))r.setAttribute('fill',getComputedStyle(o[i]).fill)});k.setAttribute('xmlns','http://www.w3.org/2000/svg');const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(k.outerHTML);return{s,im}});
-let shot=null,st;
-function snap(done){const r=c.width/W,o=document.createElement('canvas'),x=o.getContext('2d');o.width=c.width;o.height=c.height;x.scale(r,r);x.fillStyle='#fff';x.fillRect(0,0,W,H);
+function page(){const r=c.width/W,o=document.createElement('canvas'),x=o.getContext('2d');o.width=c.width;o.height=c.height;x.scale(r,r);x.fillStyle='#fff';x.fillRect(0,0,W,H);
 const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
 while(n=tw.nextNode()){const el=n.parentElement;if(!n.textContent.trim()||el.closest('footer,script,style')||!el.closest('main,.t'))continue;
 const cs=getComputedStyle(el),rg=document.createRange();rg.selectNodeContents(n);const q=rg.getClientRects()[0];if(!q)continue;
@@ -106,17 +117,59 @@ const m=x.measureText(t),y=q.top+(q.height-(m.fontBoundingBoxAscent+m.fontBoundi
 if(ls){let cx=q.left;for(const ch of t){x.fillText(ch,cx,y);cx+=x.measureText(ch).width+ls}}else x.fillText(t,q.left,y);
 const a=el.closest('a');if(a){x.fillStyle=getComputedStyle(a).textDecorationColor;x.fillRect(q.left,y+3,q.width,1)}}
 x.imageSmoothingEnabled=false;icons.forEach(({s,im})=>{const q=s.getBoundingClientRect();if(im.complete&&im.naturalWidth)x.drawImage(im,q.left,q.top,q.width,q.height)});
-x.setTransform(1,0,0,1,0,0);x.drawImage(c,0,0);o.toBlob(done,'image/png')}
-function prep(){clearTimeout(st);shot=null;if(S.length)st=setTimeout(()=>snap(bl=>{shot=bl}),300)}
+x.setTransform(1,0,0,1,0,0);x.drawImage(c,0,0);return o}
 const NAME='sisi-liu-doodle.png';
 function give(bl){const f=new File([bl],NAME,{type:'image/png'});
 if(T&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}
 const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=NAME;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-sv.addEventListener('click',()=>{if(shot)give(shot);else snap(give)});
+sv.addEventListener('click',openPk);
+/* pixel picture frames in pastel tones, painted on a coarse grid, then scaled up crisp */
+const FR=[['blue','#8ea7cf','#c9d7ee','#5d77a3'],['cream','#efe9db','#ffffff','#c7bca3',1],['sage','#b6cc98','#dfead0','#83a065'],['gold','#e8d7a2','#fbf3d6','#bea563'],['pink','#e6b1c1','#f7dce5','#bf8597'],['rose','#d796a5','#f3cfd8','#ae6d7e',0,1]];
+function frame(src,f){if(!f)return src;const [kind,M,L,D,oval,pearl]=f,P=Math.max(2,Math.round(Math.min(src.width,src.height)/150)),B=oval?20:kind==='gold'?13:pearl?14:18,
+gw=Math.ceil(src.width/P)+2*B,gh=Math.ceil(src.height/P)+2*B,lo=document.createElement('canvas'),q=lo.getContext('2d');lo.width=gw;lo.height=gh;
+const dot=(x,y,r,c)=>{q.fillStyle=c;q.beginPath();q.arc(x,y,r,0,7);q.fill()},knob=(x,y,r)=>{dot(x,y,r+1,D);dot(x,y,r,M);dot(x-r*.35,y-r*.35,r*.42,L)},
+leaf=(x,y,a,len)=>{q.save();q.translate(x,y);q.rotate(a);q.fillStyle=D;q.beginPath();q.ellipse(len/2,0,len/2+1,len/4+1,0,0,7);q.fill();q.fillStyle=M;q.beginPath();q.ellipse(len/2,0,len/2,len/4,0,0,7);q.fill();q.fillStyle=L;q.beginPath();q.ellipse(len/2-1,-len/10,len/4,len/10,0,0,7);q.fill();q.restore()},
+along=(step,fn)=>{for(let x=B;x<=gw-B;x+=step){fn(x,0,1);fn(x,gh,-1)}for(let y=B;y<=gh-B;y+=step){fn(0,y,2);fn(gw,y,-2)}};
+if(oval){const cx=gw/2,cy=gh/2,rx=gw/2-3,ry=gh/2-3;q.fillStyle=M;q.fillRect(4,4,gw-8,gh-8);
+for(let a=0;a<6.28;a+=.11)dot(cx+Math.cos(a)*(rx+.5),cy+Math.sin(a)*(ry+.5),2.4,M);
+q.fillStyle=D;q.beginPath();q.ellipse(cx,cy,rx-5,ry-5,0,0,7);q.fill();q.fillStyle=L;q.beginPath();q.ellipse(cx,cy,rx-6,ry-6,0,0,7);q.fill();
+for(let a=0;a<6.28;a+=.13)dot(cx+Math.cos(a)*(rx-7.5),cy+Math.sin(a)*(ry-7.5),1.3,M);
+[[6,6,.8],[gw-6,6,2.4],[6,gh-6,-.8],[gw-6,gh-6,-2.4]].forEach(([x,y,a])=>{knob(x,y,4);leaf(x,y,a,9)});
+[[cx,5],[cx,gh-5]].forEach(([x,y])=>{knob(x,y,3.2);leaf(x-2,y,3.14,8);leaf(x+2,y,0,8)})}
+else{q.fillStyle=D;q.fillRect(1,1,gw-2,gh-2);q.fillStyle=M;q.fillRect(2,2,gw-4,gh-4);
+q.fillStyle=L;q.beginPath();q.moveTo(2,2);q.lineTo(gw-2,2);q.lineTo(gw-B+2,B-2);q.lineTo(B-2,B-2);q.lineTo(B-2,gh-B+2);q.lineTo(2,gh-2);q.fill();
+q.fillStyle=M;q.fillRect(4,4,gw-8,gh-8);
+q.fillStyle=D;q.fillRect(B-3,B-3,gw-2*B+6,gh-2*B+6);q.fillStyle=L;q.fillRect(B-2,B-2,gw-2*B+4,gh-2*B+4);q.fillStyle=D;q.fillRect(B-1,B-1,gw-2*B+2,gh-2*B+2);
+if(pearl){along(4,(x,y,s)=>{const m=B/2-1.5;if(Math.abs(s)===1)dot(x,y+s*m,1.4,L);else dot(x+Math.sign(s)*m,y,1.4,L)})}
+else if(kind==='gold'){along(5,(x,y,s)=>{const m=B-4.5;if(Math.abs(s)===1)dot(x,y+s*m,.9,L);else dot(x+Math.sign(s)*m,y,.9,L)});
+[[B/2,B/2,.8],[gw-B/2,B/2,2.4],[B/2,gh-B/2,-.8],[gw-B/2,gh-B/2,-2.4]].forEach(([x,y,a])=>{knob(x,y,3.4);leaf(x,y,a+.6,7);leaf(x,y,a-.6,7)})}
+else{along(3,(x,y,s)=>{if(Math.abs(s)===1)dot(x,y+s*1.2,1.7,M);else dot(x+Math.sign(s)*1.2,y,1.7,M)});
+along(8,(x,y,s)=>{const m=B/2;if(Math.abs(s)===1){const yy=y+s*m;leaf(x,yy,0,5);leaf(x,yy,3.14,5);dot(x,yy,1.6,L)}else{const xx=x+Math.sign(s)*m;leaf(xx,y,1.57,5);leaf(xx,y,-1.57,5);dot(xx,y,1.6,L)}});
+[[B/2,B/2,.8],[gw-B/2,B/2,2.4],[B/2,gh-B/2,-.8],[gw-B/2,gh-B/2,-2.4]].forEach(([x,y,a])=>{knob(x,y,5.5);leaf(x,y,a+.75,12);leaf(x,y,a-.75,12);knob(x,y,3);});
+[[gw/2,B/2-1,0],[gw/2,gh-B/2+1,0],[B/2-1,gh/2,1],[gw-B/2+1,gh/2,1]].forEach(([x,y,v])=>{knob(x,y,4.2);if(v){leaf(x,y-2,-1.57,8);leaf(x,y+2,1.57,8)}else{leaf(x-2,y,3.14,8);leaf(x+2,y,0,8)}knob(x,y,2.2)})}}
+const id=q.getImageData(0,0,gw,gh),d=id.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]>110?255:0;q.putImageData(id,0,0);
+const o=document.createElement('canvas'),x=o.getContext('2d');o.width=gw*P;o.height=gh*P;x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.imageSmoothingEnabled=false;x.drawImage(lo,0,0,o.width,o.height);x.imageSmoothingEnabled=true;x.save();
+if(oval){const rx=(gw/2-9.5)*P,ry=(gh/2-9.5)*P,k=Math.max(2*rx/src.width,2*ry/src.height),w=src.width*k,hh=src.height*k;x.beginPath();x.ellipse(o.width/2,o.height/2,rx,ry,0,0,7);x.clip();x.fillStyle='#fff';x.fill();x.drawImage(src,(o.width-w)/2,(o.height-hh)/2,w,hh)}
+else x.drawImage(src,B*P,B*P,o.width-2*B*P,o.height-2*B*P);x.restore();return o}
+/* picker: preview + frame choices, then save */
+const pk=document.getElementById('fr'),pv=document.getElementById('fv'),po=document.getElementById('fo');let base=null,cur2=null,blob=null,sel=0;
+for(const t of ['mousedown','touchstart','touchmove'])pk.addEventListener(t,e=>e.stopPropagation(),{passive:true});
+const pickFrame=i=>i<FR.length?FR[i]:null;
+function pick(i){sel=i;const out=frame(base,pickFrame(i));cur2=out;pv.width=out.width;pv.height=out.height;pv.getContext('2d').drawImage(out,0,0);
+po.querySelectorAll('button').forEach((bt,j)=>bt.classList.toggle('on',j===i));blob=null;out.toBlob(bl=>{if(cur2===out)blob=bl},'image/png')}
+function openPk(){base=page();po.innerHTML='';const th=document.createElement('canvas'),tx=th.getContext('2d');th.width=320;th.height=Math.round(320*base.height/base.width);tx.drawImage(base,0,0,th.width,th.height);
+[...FR,null].forEach((f,i)=>{const bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-label',f?f[0]+' frame':'no frame');
+if(f){const t=frame(th,f),cv=document.createElement('canvas');cv.width=t.width;cv.height=t.height;cv.getContext('2d').drawImage(t,0,0);bt.appendChild(cv)}else bt.textContent='none';
+bt.onclick=()=>pick(f?i:FR.length);po.appendChild(bt)});
+pk.hidden=false;R.classList.add('pk');pick(0)}
+function closePk(){pk.hidden=true;R.classList.remove('pk');base=cur2=blob=null}
+document.getElementById('fs').onclick=()=>{if(blob)give(blob);else if(cur2)cur2.toBlob(give,'image/png')};
+document.getElementById('fx').onclick=closePk;addEventListener('keydown',e=>{if(e.key==='Escape'&&!pk.hidden)closePk()});
+
 
 const R=document.documentElement,T=matchMedia('(hover:none)').matches;
 function fit(){if(!T)return;R.classList.remove('lock');const ok=R.scrollHeight<=innerHeight+2;R.classList.toggle('lock',ok);}
-addEventListener('resize',()=>{size();fit();prep()});addEventListener('load',fit);size();fit();requestAnimationFrame(tick);
+addEventListener('resize',()=>{size();fit()});addEventListener('load',fit);size();fit();requestAnimationFrame(tick);
 })();
 </script>
 <script data-goatcounter="https://sisiliu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
