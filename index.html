@@ -138,15 +138,21 @@ const fs=Math.round(L*.024);x.textAlign='center';x.font=`400 ${fs}px -apple-syst
 const pk=document.getElementById('fr'),pv=document.getElementById('fv');let cur2=null,blob=null;
 for(const t of ['mousedown','touchstart','touchmove'])pk.addEventListener(t,e=>e.stopPropagation(),{passive:true});
 /* just the artwork: the strokes cropped to their bounds, on white, with breathing room */
-function art(){const r=c.width/W;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;S.forEach(s=>s.p.forEach(([u,v])=>{const X=u*W,Y=v*H;x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)}));
-let w=x1-x0,hh=y1-y0;const pad=Math.max(24,Math.max(w,hh)*.12);x0-=pad;y0-=pad;w+=2*pad;hh+=2*pad;
+function art(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;S.forEach(s=>s.p.forEach(([u,v,lw])=>{const X=u*W,Y=v*H;x0=Math.min(x0,X-lw);y0=Math.min(y0,Y-lw);x1=Math.max(x1,X+lw);y1=Math.max(y1,Y+lw)}));
+let w=x1-x0,hh=y1-y0;const pad=Math.max(24,Math.max(w,hh)*.14);x0-=pad;y0-=pad;w+=2*pad;hh+=2*pad;
 if(w<hh*.75){x0-=(hh*.75-w)/2;w=hh*.75}if(hh<w*.75){y0-=(w*.75-hh)/2;hh=w*.75}
-const o=document.createElement('canvas'),x=o.getContext('2d');o.width=Math.round(w*r);o.height=Math.round(hh*r);x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);
-x.drawImage(c,Math.round(x0*r),Math.round(y0*r),o.width,o.height,0,0,o.width,o.height);
-const k=Math.min(1,2400/Math.max(o.width,o.height));if(k<1){const s2=document.createElement('canvas');s2.width=Math.round(o.width*k);s2.height=Math.round(o.height*k);s2.getContext('2d').drawImage(o,0,0,s2.width,s2.height);return s2}
-if(Math.max(o.width,o.height)<900){const k2=900/Math.max(o.width,o.height),s2=document.createElement('canvas'),x2=s2.getContext('2d');s2.width=Math.round(o.width*k2);s2.height=Math.round(o.height*k2);x2.drawImage(o,0,0,s2.width,s2.height);return s2}
+/* redrawn as clean vectors, not copied from the screen: no dots where segments overlap */
+const k=1200/Math.max(w,hh),o=document.createElement('canvas'),x=o.getContext('2d');o.width=Math.round(w*k);o.height=Math.round(hh*k);x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);
+x.setTransform(k,0,0,k,-x0*k,-y0*k);x.lineCap='round';x.lineJoin='round';
+const soft=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.85+255*.15).toString(16).padStart(2,'0')).join('');
+S.forEach(s=>{const q=s.p;x.strokeStyle=soft(s.c);for(let i=1;i<q.length;i++){const a=q[Math.max(i-2,0)],m=q[i-1],n=q[i];x.lineWidth=n[2];x.beginPath();x.moveTo((a[0]+m[0])/2*W,(a[1]+m[1])/2*H);x.quadraticCurveTo(m[0]*W,m[1]*H,(m[0]+n[0])/2*W,(m[1]+n[1])/2*H);x.stroke()}});
 return o}
-function show(out){cur2=out;blob=null;pv.width=out.width;pv.height=out.height;pv.getContext('2d').drawImage(out,0,0);out.toBlob(bl=>{if(cur2===out)blob=bl},'image/png')}
+/* the framed picture hung on a white wall: generous space around it, portrait like a phone photo */
+function wall(fr){const L=Math.max(fr.width,fr.height),m=Math.round(L*.24),WW=fr.width+2*m,HH=Math.max(fr.height+2*m,Math.round(WW*1.3)),
+o=document.createElement('canvas'),x=o.getContext('2d');o.width=WW;o.height=HH;x.fillStyle='#fff';x.fillRect(0,0,WW,HH);
+const fx=m,fy=Math.round((HH-fr.height)/2-HH*.02);x.save();x.shadowColor='rgba(60,45,25,.16)';x.shadowBlur=L*.035;x.shadowOffsetY=L*.014;x.fillStyle='#fbfbf9';x.fillRect(fx,fy,fr.width,fr.height);x.restore();
+x.drawImage(fr,fx,fy);return o}
+function show(fr){const out=wall(fr);cur2=out;blob=null;pv.width=fr.width;pv.height=fr.height;pv.getContext('2d').drawImage(fr,0,0);out.toBlob(bl=>{if(cur2===out)blob=bl},'image/png')}
 function openPk(){show(frame(art()));pk.hidden=false;R.classList.add('pk')}
 function closePk(){pk.hidden=true;R.classList.remove('pk');cur2=blob=null}
 document.getElementById('fs').onclick=()=>{if(blob)give(blob);else if(cur2)cur2.toBlob(give,'image/png')};
