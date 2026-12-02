@@ -143,10 +143,10 @@ function madeUp(){const cols=[...new Set(S.map(s=>CN[s.c]))],n=S.reduce((a,s)=>a
 const things=['afternoon','thought','weather','garden','conversation','daydream','small hours','map of nowhere','tuesday','quiet'];
 const forms=[c=>`study in ${c}`,c=>`${c} ${pick(things,1)}`,c=>`untitled (${c})`,c=>`a ${pick(['soft','little','sleepy','lost','brave'],2)} ${c} ${pick(things,3)}`,c=>`${pick(['notes on','ode to','portrait of'],4)} a ${pick(things,5)}`];
 return pick(forms,0)(cols.length>1?cols.slice(0,2).join(' and '):cols[0]||'line')}
-function askTitle(img,done){let over=false;const t=setTimeout(()=>{over=true;done(madeUp())},14000);
-const sm=document.createElement('canvas'),k=Math.min(1,512/Math.max(img.width,img.height));sm.width=Math.round(img.width*k);sm.height=Math.round(img.height*k);
+function askTitle(img,done){let over=false;const t=setTimeout(()=>{over=true;done(madeUp())},2000);
+const sm=document.createElement('canvas'),k=Math.min(1,320/Math.max(img.width,img.height));sm.width=Math.round(img.width*k);sm.height=Math.round(img.height*k);
 const sx=sm.getContext('2d');sx.fillStyle='#fff';sx.fillRect(0,0,sm.width,sm.height);sx.drawImage(img,0,0,sm.width,sm.height);
-fetch(AI,{method:'POST',headers:{'content-type':'application/json',apikey:AIKEY},body:JSON.stringify({image:sm.toDataURL('image/jpeg',.85)})})
+fetch(AI,{method:'POST',headers:{'content-type':'application/json',apikey:AIKEY},body:JSON.stringify({image:sm.toDataURL('image/jpeg',.8)})})
 .then(r=>r.ok?r.json():null).then(j=>{if(over)return;clearTimeout(t);done(j&&j.title?j.title:madeUp())}).catch(()=>{if(over)return;clearTimeout(t);done(madeUp())})}
 /* save view: framed preview, then save or back */
 const pk=document.getElementById('fr'),pv=document.getElementById('fv');let cur2=null,blob=null;
