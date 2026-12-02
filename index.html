@@ -120,7 +120,7 @@ if(T&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({file
 const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=NAME;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 sv.addEventListener('click',openPk);
 /* one frame: light oak, mitred corners, wide white mat with a bevel, like a gallery print */
-function frame(src){const w=src.width,hh=src.height,L=Math.max(w,hh),m=Math.round(L*.15),f=Math.round(L*.045),lb=Math.round(L*.07),W2=w+2*(m+f),H2=hh+2*(m+f)+lb,
+function frame(src){const w=src.width,hh=src.height,L=Math.max(w,hh),m=Math.round(L*.15),f=Math.round(L*.045),W2=w+2*(m+f),H2=hh+2*(m+f),
 o=document.createElement('canvas'),x=o.getContext('2d');o.width=W2;o.height=H2;x.fillStyle='#fbfbf9';x.fillRect(0,0,W2,H2);
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const side=(pts,col,horiz)=>{x.save();x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fillStyle=col;x.fill();x.clip();
@@ -133,7 +133,7 @@ const g1=x.createLinearGradient(0,f,0,f+L*.012);g1.addColorStop(0,'rgba(0,0,0,.0
 const g2=x.createLinearGradient(f,0,f+L*.009,0);g2.addColorStop(0,'rgba(0,0,0,.06)');g2.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g2;x.fillRect(f,f,L*.009,H2-2*f);
 const ax=m+f,ay=m+f,bv=Math.max(2,Math.round(L*.004));x.fillStyle='#eeeeea';x.fillRect(ax-bv,ay-bv,w+2*bv,hh+2*bv);x.fillStyle='#e2e2dd';x.fillRect(ax-bv,ay-bv,w+2*bv,Math.max(1,bv/2));x.fillRect(ax-bv,ay-bv,Math.max(1,bv/2),hh+2*bv);
 x.drawImage(src,ax,ay);
-const fs=Math.round(L*.024);x.textAlign='center';x.font=`400 ${fs}px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif`;x.fillStyle='#999';x.fillText('2026',W2/2,ay+hh+bv+m*.45+fs);return o}
+return o}
 /* save view: framed preview, then save or back */
 const pk=document.getElementById('fr'),pv=document.getElementById('fv');let cur2=null,blob=null;
 for(const t of ['mousedown','touchstart','touchmove'])pk.addEventListener(t,e=>e.stopPropagation(),{passive:true});
